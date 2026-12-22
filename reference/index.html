@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日落之前 · 2026 年度日落数据动画</title>
+  <meta name="description" content="2026 年上海、哈尔滨与三亚的 365 次日落：可播放、可拖动、可导出的 SVG 数据动画。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" data-testid="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">日晷</span>
+      <span class="brand-sub">SUN-DIAL · 天文科普</span>
+    </div>
+    <span class="topbar-note">2026 年度数据动画</span>
+    <span class="topbar-spacer"></span>
+    <nav class="city-tabs" data-testid="city-tabs" aria-label="选择城市">
+      <button type="button" data-city="shanghai" aria-pressed="true">上海</button>
+      <button type="button" data-city="harbin" aria-pressed="false">哈尔滨</button>
+      <button type="button" data-city="sanya" aria-pressed="false">三亚</button>
+    </nav>
+    <button type="button" class="chip" data-testid="compare-toggle" aria-pressed="false">三城对比</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">2026 · 三座城市的 365 次日落</p>
+      <h1>日落之前</h1>
+      <p class="lede">同一天，上海、哈尔滨与三亚的日落最多相差近三小时。<br>太阳直射点南北移动，把一年的黄昏拉长又收短；拖动时间轴，看 365 次日落如何发生。</p>
+    </div>
+    <div class="hero-tools">
+      <button type="button" class="tool" data-testid="export-svg">导出 SVG</button>
+      <button type="button" class="tool" data-testid="export-csv">导出 CSV</button>
+      <button type="button" class="tool" data-testid="copy-link">复制链接</button>
+      <span class="link-status" data-testid="link-status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <main class="grid">
+    <section class="panel dial-panel" aria-labelledby="dial-title">
+      <div class="panel-head">
+        <h2 id="dial-title">日落时钟</h2>
+        <span class="panel-sub">24 小时 · 北京时间<br>昼弧随季节伸缩</span>
+      </div>
+      <div class="dial-wrap">
+        <svg data-testid="dial-svg" viewBox="0 0 420 420" role="img" aria-label="24 小时日落时钟"></svg>
+      </div>
+      <div class="readouts">
+        <div class="readout"><span>日出</span><strong data-testid="readout-sunrise">04:50</strong></div>
+        <div class="readout"><span>日落</span><strong data-testid="readout-sunset">19:01</strong></div>
+        <div class="readout"><span>较昨日</span><strong data-testid="readout-delta">+0 分</strong></div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="chart-title">一年里的日落</h2>
+          <span class="panel-sub">横轴为日期，纵轴为北京时间；每个点是一天的日落时刻</span>
+        </div>
+        <div class="legend" data-testid="compare-legend" hidden>
+          <span class="legend-item"><i class="legend-dot" style="background:#F7B267"></i>上海</span>
+          <span class="legend-item"><i class="legend-dot" style="background:#8ECAE6"></i>哈尔滨</span>
+          <span class="legend-item"><i class="legend-dot" style="background:#EF7C8E"></i>三亚</span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg data-testid="chart-svg" viewBox="0 0 760 400" role="img" aria-label="2026 年日落时刻曲线"></svg>
+        <div class="tooltip" data-testid="chart-tooltip" hidden></div>
+      </div>
+      <div class="timeline">
+        <button type="button" class="play" data-testid="play" aria-pressed="false" aria-label="播放年度动画"><span class="play-icon" aria-hidden="true"></span><span class="play-text">播放</span></button>
+        <span class="day-label" data-testid="day-label">6月21日<em>夏至</em></span>
+        <div class="slider-wrap">
+          <input type="range" data-testid="timeline" min="1" max="365" step="1" value="172" aria-label="日期（第 1 天到第 365 天）" aria-valuetext="6月21日">
+          <div class="month-ticks" aria-hidden="true"><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span></div>        </div>
+        <div class="speeds" role="group" aria-label="播放速度">
+          <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+          <button type="button" data-speed="1" aria-pressed="true">1×</button>
+          <button type="button" data-speed="2" aria-pressed="false">2×</button>
+        </div>
+      </div>
+      <div class="hint">空格 播放/暂停 · ←/→ 逐日 · Home/End 首尾 · 点击或悬停曲线定位日期</div>
+    </section>
+
+    <section class="panel analemma-panel" aria-labelledby="ana-title">
+      <div class="panel-head">
+        <h2 id="ana-title">日行迹</h2>
+        <span class="panel-sub">太阳正午的钟表偏差 × 太阳直射纬度<br>一年画出一个 8 字</span>
+      </div>
+      <div class="ana-wrap">
+        <svg data-testid="analemma-svg" viewBox="0 0 420 320" role="img" aria-label="日行迹：太阳正午偏差与太阳直射纬度"></svg>
+      </div>
+    </section>
+
+    <section class="panel strip-panel" aria-labelledby="strip-title">
+      <div class="panel-head">
+        <h2 id="strip-title">同一天的三个纬度</h2>
+        <span class="panel-sub">点击任意一行切换城市</span>
+      </div>
+      <div class="strip" data-testid="city-strip">
+        <button type="button" class="strip-row" data-testid="strip-row" data-city="shanghai" data-selected="true" aria-pressed="true">
+          <i class="strip-dot" style="background:#F7B267;color:#F7B267"></i>
+          <span class="strip-name">上海</span><span class="strip-lat">31.2°N</span>
+          <span class="strip-grow"></span>
+          <span class="strip-sunset" data-testid="strip-sunset">19:01</span>
+          <span class="strip-daylen" data-testid="strip-daylength">14 时 11 分</span>
+        </button>
+        <button type="button" class="strip-row" data-testid="strip-row" data-city="harbin" data-selected="false" aria-pressed="false">
+          <i class="strip-dot" style="background:#8ECAE6;color:#8ECAE6"></i>
+          <span class="strip-name">哈尔滨</span><span class="strip-lat">45.8°N</span>
+          <span class="strip-grow"></span>
+          <span class="strip-sunset" data-testid="strip-sunset">19:27</span>
+          <span class="strip-daylen" data-testid="strip-daylength">15 时 43 分</span>
+        </button>
+        <button type="button" class="strip-row" data-testid="strip-row" data-city="sanya" data-selected="false" aria-pressed="false">
+          <i class="strip-dot" style="background:#EF7C8E;color:#EF7C8E"></i>
+          <span class="strip-name">三亚</span><span class="strip-lat">18.3°N</span>
+          <span class="strip-grow"></span>
+          <span class="strip-sunset" data-testid="strip-sunset">19:20</span>
+          <span class="strip-daylen" data-testid="strip-daylength">13 时 13 分</span>
+        </button>
+      </div>
+      <div class="strip-note">
+        <span class="strip-spread" data-testid="strip-spread">今日三城日落相差 26 分钟</span>
+        <span>三城同用北京时间：经度决定谁先入夜，纬度决定夏天的长短。</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="facts" data-testid="facts" aria-labelledby="facts-title">
+    <div class="facts-head">
+      <h2 id="facts-title">年度档案</h2>
+      <span data-testid="facts-city">上海 · 2026</span>
+    </div>
+    <div class="fact-grid">
+      <div class="fact"><span>最早日落</span><strong data-testid="fact-earliest">11/29–12/8 · 16:51</strong></div>
+      <div class="fact"><span>最晚日落</span><strong data-testid="fact-latest">6/23–7/8 · 19:02</strong></div>
+      <div class="fact"><span>最长昼</span><strong data-testid="fact-longest">6/19–6/25 · 14 时 11 分</strong></div>
+      <div class="fact"><span>最短昼</span><strong data-testid="fact-shortest">12/21–12/23 · 10 时 06 分</strong></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><strong>数据</strong>：2026 年逐日太阳位置计算（NOAA 近似，UTC+8，含 -0.833° 折射修正）；合成数据，不含真实观测与个人信息。来源与许可见仓库 <code>SOURCES.md</code>。</span>
+    <span>日晷 SUN-DIAL · 2026 年度数据动画</span>
+  </footer>
+  <div class="sr-only" data-testid="live-region" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

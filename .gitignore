@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+input/design/_mock-*.html

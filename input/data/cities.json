@@ -1,0 +1,35 @@
+[
+  {
+    "id": "shanghai",
+    "name": "上海",
+    "name_en": "Shanghai",
+    "lat": 31.2304,
+    "lon": 121.4737,
+    "tz": 8,
+    "tz_label": "UTC+8",
+    "color": "#F7B267",
+    "lat_label": "31.2°N"
+  },
+  {
+    "id": "harbin",
+    "name": "哈尔滨",
+    "name_en": "Harbin",
+    "lat": 45.8038,
+    "lon": 126.5349,
+    "tz": 8,
+    "tz_label": "UTC+8",
+    "color": "#8ECAE6",
+    "lat_label": "45.8°N"
+  },
+  {
+    "id": "sanya",
+    "name": "三亚",
+    "name_en": "Sanya",
+    "lat": 18.2528,
+    "lon": 109.5119,
+    "tz": 8,
+    "tz_label": "UTC+8",
+    "color": "#EF7C8E",
+    "lat_label": "18.3°N"
+  }
+]
