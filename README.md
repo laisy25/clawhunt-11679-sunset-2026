@@ -23,12 +23,20 @@
 python -m pip install pytest==9.2.0 playwright==1.62.0
 python -m playwright install chromium
 
-# 1) 数据可复现
-python input/generate.py --check        # OK: 1095 rows reproducible from formulas
-python scripts/build_data.py --check    # OK: reference/data.js matches input/data
+# 1) 一步验收：数据可复现 + 内嵌数据一致 + 全量自动验收
+python input/generate.py --check && python scripts/build_data.py --check && python -m pytest -q
+# 预期末三行：
+#   OK: 1095 rows reproducible from formulas
+#   OK: reference/data.js matches input/data
+#   59 passed in 80.11s (0:01:20)
 
-# 2) 全量自动验收（独立 oracle + Chromium 离线上下文）
-python -m pytest -q                     # 见 evidence/tests.txt
+# 2) 干净环境从零启动判定（断网也可）
+#    a. 直接打开 reference/index.html（file://）：标题应为「日落之前 · 2026 年度日落数据动画」，
+#       初始读数 6月21日 / 夏至 / 日出 04:50 / 日落 19:01 / 昼长 14 时 11 分 / 较昨日 +0 分；
+#    b. 或起本地服务器后检查页面与本地资源：
+python -m http.server 8116 --bind 127.0.0.1
+curl -s http://127.0.0.1:8116/reference/index.html | grep -c 'data-testid="dial-svg"'   # 预期 1
+#    关闭服务按 Ctrl+C；首次安装测试工具需联网，运行网页本身无需安装与联网。
 
 # 3) 重建设计稿（可选，需 Playwright）
 python input/design/make_design.py      # 重写 input/design/design-desktop.png / design-mobile.png
